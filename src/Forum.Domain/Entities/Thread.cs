@@ -15,7 +15,11 @@ namespace Forum.Domain.Entities
         public string Title { get; set; } = string.Empty;
         public Status Status { get; set; } 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
-        public string CreatedBy { get; set; } = string.Empty;
+        public int CategoryId { get; set; }
+        public Category Category { get; set; } = null!;
+        public int UserId { get; set; }
+        public User User { get; set; } = null!;
+        public ICollection<Post> Posts { get; set; } = new List<Post>();
     }
     public enum Status
     {

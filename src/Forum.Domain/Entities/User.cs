@@ -25,7 +25,9 @@ namespace Forum.Domain.Entities
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public DateTime LastSeen { get; set; } = DateTime.Now;
-        
+
+        public ICollection<Thread> Threads { get; set; } = new List<Thread>();
+
     }
     public enum Role
     {

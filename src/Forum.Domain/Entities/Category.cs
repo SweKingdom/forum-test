@@ -14,5 +14,7 @@ namespace Forum.Domain.Entities
         [Required, MaxLength(150)]
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; } = string.Empty;
+
+        public ICollection<Thread> Threads { get; set; } = new List<Thread>();
     }
 }
