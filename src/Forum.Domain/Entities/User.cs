@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Forum.Domain
+namespace Forum.Domain.Entities
 {
     public class User
     {
@@ -25,7 +25,9 @@ namespace Forum.Domain
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public DateTime LastSeen { get; set; } = DateTime.Now;
-        
+
+        public ICollection<Thread> Threads { get; set; } = new List<Thread>();
+
     }
     public enum Role
     {
