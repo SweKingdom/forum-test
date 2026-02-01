@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Forum.Domain.Entities
 {
-    public class Thread
+    public class DiscussionThread
     {
         public int ThreadId { get; set; }
 
