@@ -1,4 +1,4 @@
-@Forum.Web_HostAddress = http://localhost:5233
+@Forum.Web_HostAddress = http://localhost:5169
 
 GET {{Forum.Web_HostAddress}}/weatherforecast/
 Accept: application/json
