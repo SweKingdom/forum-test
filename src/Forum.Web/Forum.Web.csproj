@@ -12,7 +12,11 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Endpoints\" />
+      <Folder Include="Contracts\Category\" />
+      <Folder Include="Contracts\Comment\" />
+      <Folder Include="Contracts\DiscussionThread\" />
+      <Folder Include="Contracts\Post\" />
+      <Folder Include="Contracts\User\" />
     </ItemGroup>
 
 </Project>
