@@ -31,24 +31,6 @@ namespace Forum.Infrastructure
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<User>(u =>
-            {
-                u.HasKey(u => u.UserId);
-
-                u.Property(u => u.UserName)
-                        .IsRequired()
-                        .HasMaxLength(150);
-
-                u.Property(u => u.Email)
-                        .IsRequired()
-                        .HasMaxLength(200);
-
-                u.Property(u => u.Password).IsRequired();
-
-                u.HasIndex(u => u.Email).IsUnique();
-
-                // u.HasMany(u => u.DiscussionThreads); // Överdefiniering
-            });
 
             modelBuilder.Entity<Category>(c =>
             {
