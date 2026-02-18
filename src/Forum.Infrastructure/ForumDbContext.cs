@@ -25,14 +25,9 @@ namespace Forum.Infrastructure
         public DbSet<Comment> Comments => Set<Comment>();
         public DbSet<Category> Categories => Set<Category>();
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            var dBpath = Path.Combine(AppContext.BaseDirectory, "forum.db");
-            optionsBuilder.UseSqlite($"Filename = {dBpath}");
-        }
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<Category>(c =>
             {
@@ -53,10 +48,10 @@ namespace Forum.Infrastructure
 
                 dt.Property(dt => dt.Title)
                         .IsRequired()
-                        .HasMaxLength(250);
+                        .HasMaxLength(150);
 
-                dt.HasOne(dt => dt.User)
-                        .WithMany(u => u.DiscussionThreads)
+                dt.HasOne<ApplicationUser>()
+                        .WithMany()
                         .HasForeignKey(u => u.UserId);
 
                 dt.HasOne(dt => dt.Category)
@@ -72,13 +67,15 @@ namespace Forum.Infrastructure
             {
                 p.HasKey(p => p.PostId);
 
-                p.Property(p => p.Content).HasMaxLength(500);  // högre max length eller ingen alls?
+                p.Property(p => p.Content).HasMaxLength(5000).IsRequired();  // högre max length eller ingen alls?
 
-                p.HasOne(p => p.User); // users behöver en lista med posts ?
+                p.HasOne<ApplicationUser>()
+                     .WithMany()
+                    .HasForeignKey(p => p.UserId); ; // users behöver en lista med posts ?
 
                 //p.HasOne(p => p.DiscussionThreads)
                 //        .WithMany(dt => dt.Posts)
-                //        .HasForeignKey(dt => dt.ThreadId); // ??                
+                //        .HasForeignKey(dt => dt.ThreadId);                
                 
                 //p.HasMany(p => p.Comments); // Överdefiniering
             });
@@ -87,7 +84,7 @@ namespace Forum.Infrastructure
             {
                 co.HasKey(co => co.CommentId);
 
-                co.Property(co => co.Content); // bör vara required och kanske en maxlength?
+                co.Property(co => co.Content).IsRequired(); // bör vara required och kanske en maxlength?
 
                 co.HasOne(co => co.Post)
                         .WithMany(co => co.Comments)
@@ -96,6 +93,10 @@ namespace Forum.Infrastructure
                 co.HasMany(co => co.Replies)
                         .WithOne(co => co.ParentComment)
                         .HasForeignKey(co => co.ParentCommentId);
+
+                co.HasOne<ApplicationUser>()
+                   .WithMany()
+                   .HasForeignKey(co => co.UserId);
             });
         }
     }
