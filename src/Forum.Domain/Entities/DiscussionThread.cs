@@ -9,16 +9,15 @@ namespace Forum.Domain.Entities
 {
     public class DiscussionThread
     {
-        public int ThreadId { get; set; }
+        public Guid ThreadId { get; set; }
 
-        [Required, MaxLength(250)]
+        [Required, MaxLength(150)]
         public string Title { get; set; } = string.Empty;
         public Status Status { get; set; } 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
-        public int CategoryId { get; set; }
+        public Guid CategoryId { get; set; }
         public Category Category { get; set; } = null!;
-        public int UserId { get; set; }
-        public User User { get; set; } = null!;
+        public Guid UserId { get; set; }        
         public ICollection<Post> Posts { get; set; } = new List<Post>();
     }
     public enum Status
