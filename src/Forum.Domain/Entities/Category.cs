@@ -9,9 +9,9 @@ namespace Forum.Domain.Entities
 {
     public class Category
     {
-        public int CategoryId { get; set; }
+        public Guid CategoryId { get; set; }
 
-        [Required, MaxLength(150)]
+        [Required, MaxLength(50)]
         public string Name { get; set; } = string.Empty;
         public string? Description { get; set; } = string.Empty;
 
