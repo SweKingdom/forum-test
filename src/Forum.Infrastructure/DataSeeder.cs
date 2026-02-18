@@ -182,6 +182,26 @@ namespace Forum.Infrastructure
                 context.DiscussionThreads.AddRange(thread1, thread2, thread3, thread4, thread5, thread6);
                 // SaveChangesAsync assigns ThreadId values before posts reference them.
                 await context.SaveChangesAsync();
+
+                // -----------------------------------------------------------------
+                // Seed posts — the individual messages inside each thread.
+                // Indexed in a list so that comments below can reference them by position.
+                // -----------------------------------------------------------------
+                var posts = new List<Post>
+                {
+                 
+                    new() { Content = "Vad tycker ni ar det basta sattet att spara pengar idag? Aktier, fonder eller sparkonto?", ThreadId = thread1.ThreadId, UserId = testUser.Id, CreatedAt = DateTime.UtcNow.AddDays(-5) },
+                    new() { Content = "Jag foredrar indexfonder, laga avgifter och bra avkastning over tid.", ThreadId = thread1.ThreadId, UserId = john.Id, CreatedAt = DateTime.UtcNow.AddDays(-4) },
+                    new() { Content = "Bostadspriserna har gatt ner de senaste manaderna. Ar det lage att kopa nu?", ThreadId = thread2.ThreadId, UserId = john.Id, CreatedAt = DateTime.UtcNow.AddDays(-3) },
+                    new() { Content = "Jag tror vi far se stora forandringar i aret. Vad tror ni?", ThreadId = thread3.ThreadId, UserId = admin.Id, CreatedAt = DateTime.UtcNow.AddDays(-4) },
+                    new() { Content = "Nagon som har tips pa bra resurser for att lara sig C#?", ThreadId = thread4.ThreadId, UserId = testUser.Id, CreatedAt = DateTime.UtcNow.AddDays(-2) },
+                    new() { Content = "Microsoft Learn ar gratis och riktigt bra!", ThreadId = thread4.ThreadId, UserId = admin.Id, CreatedAt = DateTime.UtcNow.AddDays(-1) },
+                    new() { Content = "Vad ar era favorit hemmaovningar? Jag korsar mest marklyft och knaboj.", ThreadId = thread5.ThreadId, UserId = john.Id, CreatedAt = DateTime.UtcNow.AddDays(-1) },
+                    new() { Content = "Vilka lag tror ni tar medalj i ar?", ThreadId = thread6.ThreadId, UserId = admin.Id, CreatedAt = DateTime.UtcNow.AddDays(-10) },
+                };
+                context.Posts.AddRange(posts);
+                // SaveChangesAsync assigns PostId values before comments reference them.
+                await context.SaveChangesAsync();
             }
 
 
