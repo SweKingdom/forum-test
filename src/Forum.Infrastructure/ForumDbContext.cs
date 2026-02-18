@@ -1,12 +1,13 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Forum.Domain.Entities;
+﻿using Forum.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Options;
-using Microsoft.AspNetCore.Identity;
 
 namespace Forum.Infrastructure
 {
@@ -15,7 +16,7 @@ namespace Forum.Infrastructure
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime LastSeen { get; set; } = DateTime.UtcNow;
     }
-    public class ForumDbContext : DbContext
+    public class ForumDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>
     {
         public DbSet<DiscussionThread> DiscussionThreads => Set<DiscussionThread>();
         public DbSet<Post> Posts => Set<Post>();
