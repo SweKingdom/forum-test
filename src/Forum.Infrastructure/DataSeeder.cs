@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Forum.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -82,8 +83,40 @@ namespace Forum.Infrastructure
                 };
                 await userManager.CreateAsync(user2, "John123!");
                 await userManager.AddToRoleAsync(user2, "User");
+
+
+            }
+            if (!await context.Categories.AnyAsync())
+            {
+                // Resolve the seeded users so their IDs can be used as FK values on threads,
+                // posts, and comments. These queries run AFTER the user seeding block above,
+                // so all three accounts are guaranteed to exist at this point.
+                var users = await userManager.Users.ToListAsync();
+                var admin = users.First(u => u.UserName == "admin");
+                var testUser = users.First(u => u.UserName == "testuser");
+                var john = users.First(u => u.UserName == "johndoe");
+
+                // -----------------------------------------------------------------
+                // Seed categories — the top-level groupings of forum discussions
+                // -----------------------------------------------------------------
+                var categories = new List<Category>
+                {
+                    new() { Name = "Ekonomi", Description = "Diskussioner om ekonomi, investeringar och finans" },
+                    new() { Name = "Politik", Description = "Politiska debatter och samhallsfragor" },
+                    new() { Name = "Hobby", Description = "Fritidsintressen, hantverk och hobbyprojekt" },
+                    new() { Name = "Sport", Description = "Allt om sport, traning och halsa" }
+                };
+                context.Categories.AddRange(categories);
+              
+                await context.SaveChangesAsync();
+
+                // Assign named variables for readability when constructing threads.
+                var ekonomi = categories[0];
+                var politik = categories[1];
+                var hobby = categories[2];
+                var sport = categories[3];
             }
 
-        }
+            }
     }
 }
