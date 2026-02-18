@@ -115,7 +115,75 @@ namespace Forum.Infrastructure
                 var politik = categories[1];
                 var hobby = categories[2];
                 var sport = categories[3];
+
+                // -----------------------------------------------------------------
+                // Seed discussion threads — one per topic, spread across the four categories.
+                // CreatedAt is back-dated using AddDays(-N) so the threads appear to have a
+                // realistic history rather than all being created at the same instant.
+                // -----------------------------------------------------------------
+
+                // Two threads in the Ekonomi category.
+                var thread1 = new DiscussionThread
+                {
+                    Title = "Basta sparformerna 2026?",       
+                    Status = Status.Open,
+                    CategoryId = ekonomi.CategoryId,
+                    UserId = testUser.Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-5)
+                };
+                var thread2 = new DiscussionThread
+                {
+                    Title = "Tankar om bostadsmarknaden",        
+                    Status = Status.Open,
+                    CategoryId = ekonomi.CategoryId,
+                    UserId = john.Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-3)
+                };
+
+                // One thread in the Politik category, started by admin.
+                var thread3 = new DiscussionThread
+                {
+                    Title = "Valet 2026 - vad tror ni?",         
+                    Status = Status.Open,
+                    CategoryId = politik.CategoryId,
+                    UserId = admin.Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-4)
+                };
+
+                // One thread in the Hobby category about programming.
+                var thread4 = new DiscussionThread
+                {
+                    Title = "Tips for nybbrjare i programmering", 
+                    Status = Status.Open,
+                    CategoryId = hobby.CategoryId,
+                    UserId = testUser.Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-2)
+                };
+
+                // Two threads in the Sport category: one open, one closed.
+                var thread5 = new DiscussionThread
+                {
+                    Title = "Traning hemma - basta ovningarna",  
+                    Status = Status.Open,
+                    CategoryId = sport.CategoryId,
+                    UserId = john.Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-1)
+                };
+                var thread6 = new DiscussionThread
+                {
+                    // A closed thread demonstrates that the Status field is used in the schema.
+                    Title = "Allsvenskan 2026 forutsagelser",  
+                    Status = Status.Closed,
+                    CategoryId = sport.CategoryId,
+                    UserId = admin.Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-10)
+                };
+
+                context.DiscussionThreads.AddRange(thread1, thread2, thread3, thread4, thread5, thread6);
+                // SaveChangesAsync assigns ThreadId values before posts reference them.
+                await context.SaveChangesAsync();
             }
+
 
             }
     }
