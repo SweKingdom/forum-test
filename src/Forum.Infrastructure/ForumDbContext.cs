@@ -18,6 +18,8 @@ namespace Forum.Infrastructure
     }
     public class ForumDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>
     {
+        public ForumDbContext(DbContextOptions<ForumDbContext> options) : base(options) { }
+
         public DbSet<DiscussionThread> DiscussionThreads => Set<DiscussionThread>();
         public DbSet<Post> Posts => Set<Post>();
         public DbSet<Comment> Comments => Set<Comment>();
