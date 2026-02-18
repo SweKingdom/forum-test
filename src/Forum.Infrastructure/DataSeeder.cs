@@ -202,6 +202,40 @@ namespace Forum.Infrastructure
                 context.Posts.AddRange(posts);
                 // SaveChangesAsync assigns PostId values before comments reference them.
                 await context.SaveChangesAsync();
+                // -----------------------------------------------------------------
+                // Seed top-level comments on specific posts.
+                // ParentCommentId is null for these — they are direct replies to a post,
+                // not replies to another comment.
+                // -----------------------------------------------------------------
+                var comments = new List<Comment>
+                {
+                    // comments[0] — testUser agrees with john's indexfond recommendation (posts[1])
+                    new() { Content = "Haller med! Indexfonder ar toppen.", PostId = posts[1].PostId, UserId = testUser.Id, CreatedAt = DateTime.UtcNow.AddDays(-3) },
+                    // comments[1] — testUser thanks admin for the Microsoft Learn tip (posts[5])
+                    new() { Content = "Bra tips! Jag ska kolla pa det.", PostId = posts[5].PostId, UserId = testUser.Id, CreatedAt = DateTime.UtcNow.AddHours(-12) },
+                    // comments[2] — testUser says push-ups are underrated on john's workout post (posts[6])
+                    new() { Content = "Armhavningar ar underrattade!", PostId = posts[6].PostId, UserId = testUser.Id, CreatedAt = DateTime.UtcNow.AddHours(-6) },
+                };
+                context.Comments.AddRange(comments);
+                // SaveChangesAsync assigns CommentId values before the nested reply references comments[2].
+                await context.SaveChangesAsync();
+
+                // -----------------------------------------------------------------
+                // Seed a nested reply — a comment that replies to comments[2].
+                // ParentCommentId links it to the parent comment, forming a threaded reply chain.
+                // This demonstrates the self-referencing Comment relationship configured in
+                // ForumDbContext.OnModelCreating (HasMany(Replies).WithOne(ParentComment)).
+                // -----------------------------------------------------------------
+                var reply = new Comment
+                {
+                    Content = "Absolut, speciellt med bred och smal variant!", // "Absolutely, especially wide and narrow grip!"
+                    PostId = posts[6].PostId,              // Still attached to the same post as the parent comment
+                    UserId = john.Id,                      // john replies to testUser's comment
+                    ParentCommentId = comments[2].CommentId, // Links to testUser's "push-ups" comment
+                    CreatedAt = DateTime.UtcNow.AddHours(-3)
+                };
+                context.Comments.Add(reply);
+                await context.SaveChangesAsync();
             }
 
 
