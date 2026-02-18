@@ -6,19 +6,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Options;
+using Microsoft.AspNetCore.Identity;
 
 namespace Forum.Infrastructure
 {
-    /// <summary>
-    /// Represents the Entity Framework Core database context for the forum application.
-    /// </summary>
-    /// <remarks>The <see cref="ForumDbContext"/> provides access to forum-related entities, including users,
-    /// discussion threads, posts, comments, and categories. It configures a SQLite database file named <c>forum.db</c>
-    /// located in the application's base directory. This context should be used to query and persist forum data using
-    /// standard Entity Framework Core patterns.</remarks>
+    public class ApplicationUser : IdentityUser<Guid>
+    {
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime LastSeen { get; set; } = DateTime.UtcNow;
+    }
     public class ForumDbContext : DbContext
     {
-        public DbSet<User> Users => Set<User>();
         public DbSet<DiscussionThread> DiscussionThreads => Set<DiscussionThread>();
         public DbSet<Post> Posts => Set<Post>();
         public DbSet<Comment> Comments => Set<Comment>();
