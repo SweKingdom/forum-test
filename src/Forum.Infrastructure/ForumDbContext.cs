@@ -67,16 +67,16 @@ namespace Forum.Infrastructure
             {
                 p.HasKey(p => p.PostId);
 
-                p.Property(p => p.Content).HasMaxLength(5000).IsRequired();  // högre max length eller ingen alls?
+                p.Property(p => p.Content).HasMaxLength(5000).IsRequired();  
 
                 p.HasOne<ApplicationUser>()
                      .WithMany()
                     .HasForeignKey(p => p.UserId); ; // users behöver en lista med posts ?
 
-                //p.HasOne(p => p.DiscussionThreads)
-                //        .WithMany(dt => dt.Posts)
-                //        .HasForeignKey(dt => dt.ThreadId);                
-                
+                p.HasOne(p => p.DiscussionThreads)
+                        .WithMany(dt => dt.Posts)
+                        .HasForeignKey(dt => dt.ThreadId);
+
                 //p.HasMany(p => p.Comments); // Överdefiniering
             });
 
@@ -84,11 +84,11 @@ namespace Forum.Infrastructure
             {
                 co.HasKey(co => co.CommentId);
 
-                co.Property(co => co.Content).IsRequired(); // bör vara required och kanske en maxlength?
+                co.Property(co => co.Content).IsRequired(); 
 
                 co.HasOne(co => co.Post)
                         .WithMany(co => co.Comments)
-                        .HasForeignKey(p => p.PostId); // ??
+                        .HasForeignKey(p => p.PostId); 
 
                 co.HasMany(co => co.Replies)
                         .WithOne(co => co.ParentComment)
