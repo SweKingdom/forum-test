@@ -1,55 +1,33 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Forum.Domain.Entities;
+﻿using Forum.Domain.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Options;
 
 namespace Forum.Infrastructure
 {
-    /// <summary>
-    /// Represents the Entity Framework Core database context for the forum application.
-    /// </summary>
-    /// <remarks>The <see cref="ForumDbContext"/> provides access to forum-related entities, including users,
-    /// discussion threads, posts, comments, and categories. It configures a SQLite database file named <c>forum.db</c>
-    /// located in the application's base directory. This context should be used to query and persist forum data using
-    /// standard Entity Framework Core patterns.</remarks>
-    public class ForumDbContext : DbContext
+    public class ApplicationUser : IdentityUser<Guid>
     {
-        public DbSet<User> Users => Set<User>();
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime LastSeen { get; set; } = DateTime.UtcNow;
+    }
+    public class ForumDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>
+    {
+        public ForumDbContext(DbContextOptions<ForumDbContext> options) : base(options) { }
+
         public DbSet<DiscussionThread> DiscussionThreads => Set<DiscussionThread>();
         public DbSet<Post> Posts => Set<Post>();
         public DbSet<Comment> Comments => Set<Comment>();
         public DbSet<Category> Categories => Set<Category>();
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            var dBpath = Path.Combine(AppContext.BaseDirectory, "forum.db");
-            optionsBuilder.UseSqlite($"Filename = {dBpath}");
-        }
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<User>(u =>
-            {
-                u.HasKey(u => u.UserId);
-
-                u.Property(u => u.UserName)
-                        .IsRequired()
-                        .HasMaxLength(150);
-
-                u.Property(u => u.Email)
-                        .IsRequired()
-                        .HasMaxLength(200);
-
-                u.Property(u => u.Password).IsRequired();
-
-                u.HasIndex(u => u.Email).IsUnique();
-
-                // u.HasMany(u => u.DiscussionThreads); // Överdefiniering
-            });
+            base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<Category>(c =>
             {
@@ -70,10 +48,10 @@ namespace Forum.Infrastructure
 
                 dt.Property(dt => dt.Title)
                         .IsRequired()
-                        .HasMaxLength(250);
+                        .HasMaxLength(150);
 
-                dt.HasOne(dt => dt.User)
-                        .WithMany(u => u.DiscussionThreads)
+                dt.HasOne<ApplicationUser>()
+                        .WithMany()
                         .HasForeignKey(u => u.UserId);
 
                 dt.HasOne(dt => dt.Category)
@@ -89,14 +67,16 @@ namespace Forum.Infrastructure
             {
                 p.HasKey(p => p.PostId);
 
-                p.Property(p => p.Content).HasMaxLength(500);  // högre max length eller ingen alls?
+                p.Property(p => p.Content).HasMaxLength(5000).IsRequired();  
 
-                p.HasOne(p => p.User); // users behöver en lista med posts ?
+                p.HasOne<ApplicationUser>()
+                     .WithMany()
+                    .HasForeignKey(p => p.UserId); ; // users behöver en lista med posts ?
 
-                //p.HasOne(p => p.DiscussionThreads)
-                //        .WithMany(dt => dt.Posts)
-                //        .HasForeignKey(dt => dt.ThreadId); // ??                
-                
+                p.HasOne(p => p.DiscussionThreads)
+                        .WithMany(dt => dt.Posts)
+                        .HasForeignKey(dt => dt.ThreadId);
+
                 //p.HasMany(p => p.Comments); // Överdefiniering
             });
 
@@ -104,15 +84,19 @@ namespace Forum.Infrastructure
             {
                 co.HasKey(co => co.CommentId);
 
-                co.Property(co => co.Content); // bör vara required och kanske en maxlength?
+                co.Property(co => co.Content).IsRequired(); 
 
                 co.HasOne(co => co.Post)
                         .WithMany(co => co.Comments)
-                        .HasForeignKey(p => p.PostId); // ??
+                        .HasForeignKey(p => p.PostId); 
 
                 co.HasMany(co => co.Replies)
                         .WithOne(co => co.ParentComment)
                         .HasForeignKey(co => co.ParentCommentId);
+
+                co.HasOne<ApplicationUser>()
+                   .WithMany()
+                   .HasForeignKey(co => co.UserId);
             });
         }
     }
