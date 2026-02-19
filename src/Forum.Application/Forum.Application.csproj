@@ -21,17 +21,4 @@
     <ProjectReference Include="..\Forum.Domain\Forum.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Features\Category\DTOs\" />
-    <Folder Include="Features\Category\Queries\" />
-    <Folder Include="Features\Comment\DTOs\" />
-    <Folder Include="Features\Comment\Queries\" />
-    <Folder Include="Features\DisccussionThread\DTOs\" />
-    <Folder Include="Features\DisccussionThread\Queries\" />
-    <Folder Include="Features\Post\DTOs\" />
-    <Folder Include="Features\Post\Queries\" />
-    <Folder Include="Features\User\DTOs\" />
-    <Folder Include="Features\User\Queries\" />
-  </ItemGroup>
-
 </Project>

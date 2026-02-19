@@ -1,3 +1,5 @@
-﻿namespace Forum.Application.Features.Comment.Commands.Delete;
+﻿using MediatR;
 
-public record DeleteCommentCommand();
+namespace Forum.Application.Features.Comment.Commands.Delete;
+
+public record DeleteCommentCommand(Guid CommentId, Guid RequestingUserId, bool IsAdmin) : IRequest;
