@@ -12,7 +12,7 @@ public class PostEndpoints
 {
     public static void MapPostEndpoints(WebApplication app)
     {
-        var group = app.MapGroup("/forum.web/posts").WithName("Posts");
+        var group = app.MapGroup("/forum.web/posts").WithTags("Posts");
 
         group.MapGet("/", async (Guid threadId, IMediator mediator) =>
         {
@@ -37,7 +37,7 @@ public class PostEndpoints
         // Put
         group.MapPut("/{id:guid}", async (
             Guid id,
-            UpdatePostCommand req,
+            UpdatePostRequest req,
             ClaimsPrincipal user,
             IMediator mediator) =>
         {
@@ -45,7 +45,7 @@ public class PostEndpoints
             
             var isAdmin = user.IsInRole("Admin");
             
-            var cmd = new UpdatePostCommand(id, req.Content, userId, isAdmin);
+            var cmd = new UpdatePostCommand(id, req.content, userId, isAdmin);
             await mediator.Send(cmd);
             return Results.NoContent();
         }).RequireAuthorization();
