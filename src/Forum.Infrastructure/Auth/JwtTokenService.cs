@@ -10,7 +10,7 @@ using Microsoft.IdentityModel.Tokens;
 namespace Infrastructure.Auth
 {
    
-    public sealed class JwtTokenService(IOptions<JwtOptions> options) : IJwtTokenService
+    public sealed class JwtTokenService(IOptions<JwtOptions> options) : IJwtService
     {
         
         private readonly JwtOptions _opt = options.Value;
