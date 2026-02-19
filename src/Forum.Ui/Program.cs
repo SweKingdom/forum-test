@@ -1,10 +1,19 @@
 using Forum.Ui.Components;
+using Forum.Ui.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddSingleton<ITokenStore, TokenStore>();
+builder.Services.AddTransient<JwtMessageHandler>();
+builder.Services.AddHttpClient("api", client =>
+    {
+        client.BaseAddress = new Uri("https://localhost:7058");
+    })
+    .AddHttpMessageHandler<JwtMessageHandler>();
 
 var app = builder.Build();
 

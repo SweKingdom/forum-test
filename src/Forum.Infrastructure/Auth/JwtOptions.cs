@@ -2,6 +2,7 @@
 
 namespace Forum.Infrastructure.Auth
 {
+  
     public class JwtOptions
     {
 
