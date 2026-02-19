@@ -8,9 +8,9 @@ using MediatR;
 
 namespace Forum.Web.Endpoints;
 
-public class PostEndpoints
+public static class PostEndpoints
 {
-    public static void MapPostEndpoints(WebApplication app)
+    public static void MapPostEndpoints(this WebApplication app)
     {
         var group = app.MapGroup("/forum.web/posts").WithTags("Posts");
 

@@ -1,16 +1,16 @@
 using Forum.Infrastructure;
 using Forum.Infrastructure.Auth;
-using Infrastructure.Auth;
+using Forum.Application;
+using Forum.Application.Interfaces;
+using Forum.Web.Endpoints;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Infrastructure.Auth;
 
 var builder = WebApplication.CreateBuilder(args);
-
-
-// Add services to the container.
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -18,7 +18,6 @@ builder.Services.AddSwaggerGen();
 var dbPath = Path.Combine(AppContext.BaseDirectory, "forum.db");
 builder.Services.AddDbContext<ForumDbContext>(options =>
     options.UseSqlite($"Data Source={dbPath}"));
-
 
 builder.Services.AddIdentityCore<ApplicationUser>(options =>
 {
@@ -37,7 +36,6 @@ builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection("Jwt"));
 
 var jwtSection = builder.Configuration.GetSection("Jwt");
 
-
 var keyBytes = Encoding.UTF8.GetBytes(jwtSection["Key"] ?? "dev-secret-key-change-in-prod-32-bytes-minimum!!");
 
 builder.Services
@@ -49,7 +47,6 @@ builder.Services
     .AddJwtBearer(options =>
     {
         options.RequireHttpsMetadata = false;
-
 
         options.SaveToken = true;
 
@@ -64,27 +61,51 @@ builder.Services
         };
     });
 
+builder.Services.AddScoped<IJwtService, JwtTokenService>();
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure();
 
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("Admin", policy => policy.RequireRole("Admin"));
 });
-builder.Services.AddScoped<JwtTokenService, JwtTokenService>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins("http://localhost:7154", "http://localhost:5106")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
 
 var app = builder.Build();
+
 await DataSeeder.SeedAsync(app.Services);
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
+app.UseMiddleware<Forum.Web.Middleware.ExceptionHandlingMiddleware>();
+
 app.UseHttpsRedirection();
 
+app.UseCors();
+
 app.UseAuthentication();
+
 app.UseAuthorization();
+
+app.MapCategoryEndpoints();
+app.MapDiscussionThreadEndpoints();
+app.MapPostEndpoints();
+app.MapCommentEndpoints();
+
 
 app.Run();
 
