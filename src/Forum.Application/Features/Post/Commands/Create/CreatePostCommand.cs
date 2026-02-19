@@ -1,3 +1,5 @@
-﻿namespace Forum.Application.Features.Post.Commands.Create;
+﻿using MediatR;
 
-public record CreatePostCommand();
+namespace Forum.Application.Features.Post.Commands.Create;
+
+public record CreatePostCommand(string Content, Guid ThreadId, Guid UserId) : IRequest<Guid>;

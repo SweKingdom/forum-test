@@ -1,3 +1,5 @@
-﻿namespace Forum.Application.Features.DisccussionThread.Commands.Delete;
+﻿using MediatR;
 
-public record DeleteDisccussionThreadCommand();
+namespace Forum.Application.Features.DisccussionThread.Commands.Delete;
+
+public record DeleteDiscussionThreadCommand(Guid ThreadId, Guid RequestingUserId, bool IsAdmin) : IRequest;
