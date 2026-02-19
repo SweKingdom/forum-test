@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Forum.Application.Interfaces;
+using Forum.Infrastructure.Repositories;
 
 namespace Forum.Infrastructure
 {
