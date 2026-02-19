@@ -1,8 +1,5 @@
 
-
-using Forum.Ui.Services;
-
-namespace UI.Services
+namespace Forum.Ui.Services
 {
     
     public sealed class TokenStore : ITokenStore
