@@ -20,4 +20,8 @@
       <Folder Include="Contracts\User\" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\Forum.Infrastructure\Forum.Infrastructure.csproj" />
+    </ItemGroup>
+
 </Project>
