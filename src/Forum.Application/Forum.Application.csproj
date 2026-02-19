@@ -30,7 +30,6 @@
     <Folder Include="Features\Post\Queries\" />
     <Folder Include="Features\User\DTOs\" />
     <Folder Include="Features\User\Queries\" />
-    <Folder Include="Interfaces\" />
   </ItemGroup>
 
 </Project>
