@@ -1,3 +1,6 @@
-﻿namespace Forum.Application.Features.Category.Commands.Create;
+﻿using MediatR;
 
-public record CreateCategoryCommand();
+namespace Forum.Application.Features.Category.Commands.Create;
+
+public record CreateCategoryCommand(string Name, string Description) : IRequest<Guid>;
+

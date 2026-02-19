@@ -1,3 +1,5 @@
-﻿namespace Forum.Application.Features.Comment.Commands.Update;
+﻿using MediatR;
 
-public record UpdateCommentCommand();
+namespace Forum.Application.Features.Comment.Commands.Update;
+
+public record UpdateCommentCommand(Guid CommentId, string Content, Guid RequestingUserId, bool IsAdmin) : IRequest;

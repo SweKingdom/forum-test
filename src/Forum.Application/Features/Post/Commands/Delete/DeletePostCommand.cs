@@ -1,3 +1,5 @@
-﻿namespace Forum.Application.Features.Post.Commands.Delete;
+﻿using MediatR;
 
-public record DeletePostCommand();
+namespace Forum.Application.Features.Post.Commands.Delete;
+
+public record DeletePostCommand(Guid PostId, Guid RequestingUserId, bool IsAdmin) : IRequest;
