@@ -33,7 +33,7 @@ public static class CommentEndpoints
             return Results.Created($"/forum.web/comments/{id}", new { id });
         }).RequireAuthorization(); // Any user-type can create a post
 
-        group.MapPut("/{id:guid}", async (Guid id, UpdateCommentCommand req,
+        group.MapPut("/{id:guid}", async (Guid id, UpdateCommentRequest req,
         ClaimsPrincipal user, IMediator mediator) =>
         {
             var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
