@@ -1,6 +1,6 @@
 
 
-namespace UI.Services
+namespace Forum.Ui.Services
 {
     public record UiError(string Title, string Detail);
     public interface IUiStatus
