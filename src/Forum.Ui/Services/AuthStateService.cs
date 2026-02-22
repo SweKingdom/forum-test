@@ -1,6 +1,4 @@
 namespace Forum.Ui.Services
-
-namespace UI.Services
 {
     
     public class AuthStateService(ITokenStore tokenStore)

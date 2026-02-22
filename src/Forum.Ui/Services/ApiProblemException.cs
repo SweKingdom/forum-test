@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace UI.Services
+namespace Forum.Ui.Services
 {
     
     public class ApiProblemException : Exception
